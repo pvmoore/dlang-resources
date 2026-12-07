@@ -14,6 +14,8 @@ import test_lz77;
 void main() {
     writefln("Testing resources");
 
+    testFonts();
+
     // testData();
 
     //testLZ77();
@@ -22,7 +24,7 @@ void main() {
 
     //testGltf();
 
-    testSpirv();
+    // testSpirv();
 
     //testJson5();
 
@@ -297,6 +299,16 @@ void testSpirv() {
 
 
     writefln("spirv = %s", spirv);
+}
+void testFonts() {
+    writefln("#######################################");
+    writefln("Testing Fonts");
+    writefln("#######################################");
+
+    import resources.fonts;
+
+    auto font = new TrueTypeFont();
+    font.load("testdata/fonts/RobotoMono-Bold.ttf");
 }
 void testGltf() {
     writefln("#######################################");

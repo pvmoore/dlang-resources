@@ -1,0 +1,25 @@
+If:
+  PathMatch: [.*\.h, .*\.c]
+  PathExclude: vendor/.*
+
+CompileFlags:
+  Add:
+    - -xc
+    - -std=c2y
+    - -Wno-#warnings
+    - -Wno-unknown-pragmas
+    - -Isrc
+    - -Iexternal
+  BuiltinHeaders: QueryDriver
+
+Index:
+  StandardLibrary: false
+
+InlayHints:
+  Enabled: false
+
+Documentation:
+  CommentFormat: Markdown
+
+#Diagnostics:
+#  UnusedIncludes: None

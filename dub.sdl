@@ -3,7 +3,7 @@ name "resources"
 platforms "windows"
 
 buildType "debug" {
-	dflags "-preview=fastdfa" platform="dmd"
+	#dflags "-preview=fastdfa" platform="dmd"
     dflags "-check=nullderef=on" platform="dmd"
 
 	buildOptions "debugMode" "debugInfo" "alwaysStackFrame" "stackStomping" "warningsAsErrors"
@@ -29,8 +29,11 @@ configuration "library" {
 // Disable all warnings when the preprocessor is called
 dflags "-P=/w"
 
-# internal
+cImportPaths "external"
 
+
+
+# internal
 dependency "common" version="~master"
 dependency "maths" version="~master"
 dependency "logging" version="~master"
