@@ -23,8 +23,6 @@ import resources.data._7z;
 import resources.data.lzma;
 import resources.data.bzip;
 
-import resources.sound.wav;
-
 import resources.hgt;
 
 import resources.code.COFF;

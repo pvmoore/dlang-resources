@@ -10,11 +10,13 @@ import test_images;
 import test_models;
 import test_json5;
 import test_lz77;
+import test_sounds;
 
 void main() {
     writefln("Testing resources");
 
-    testFonts();
+    //testFonts();
+    testSounds();
 
     // testData();
 

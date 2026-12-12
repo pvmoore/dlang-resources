@@ -3,20 +3,14 @@ module resources.sound.wav;
  * http://soundfile.sapp.org/doc/WaveFormat/
  * https://web.archive.org/web/20141213140451/https://ccrma.stanford.edu/courses/422/projects/WaveFormat/
  */
-import resources.all;
-
 final class WavFile {
-private:
-    RIFFHeader riff;
-    FormatSubChunk fmt;
-    DataSubChunk data;
 public:
-    byte[] bytes;
-
-    uint frequency()     { return fmt.sampleRate; }
-    ulong lengthMillis() { return (bytes.length*1000) / fmt.byteRate; }
-    int numChannels()    { return fmt.numChannels; }
-    int bitsPerSample()  { return fmt.bitsPerSample; }
+    uint frequency()      { return fmt.sampleRate; }
+    ulong lengthMillis()  { return (bytes.length*1000) / fmt.byteRate; }
+    int numChannels()     { return fmt.numChannels; }
+    int bitsPerSample()   { return fmt.bitsPerSample; }
+    byte[] getBytes()     { return bytes; }
+    uint getBytesLength() { return bytes.length.as!uint; }
 
     this(string filename) {
         chat("Loading wav file: '%s'", filename);
@@ -82,8 +76,16 @@ public:
 
         chat("bytes.length=%s", bytes.length);
     }
-}
 private:
+    RIFFHeader riff;
+    FormatSubChunk fmt;
+    DataSubChunk data;
+    byte[] bytes;
+}
+//══════════════════════════════════════════════════════════════════════════════════════════════════
+private:
+
+import resources.all;
 
 align(1) struct RIFFHeader { align(1):
     ubyte[4] riff;      // "RIFF"
